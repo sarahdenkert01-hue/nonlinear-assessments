@@ -1,7 +1,40 @@
 # Nonlinear Assessments
 
-Clinical intake questionnaire with theme-based scoring and clinician review.
+**Clinician-led neurodevelopmental assessment workflow with structured scoring, clinical review, and optional LLM-assisted report drafting.**
 
+## Purpose
+
+Adult neurodevelopmental assessment involves synthesizing questionnaire responses, developmental context, clinical observations, and competing explanations. Nonlinear Assessments organizes that work into a structured workflow while preserving the clinician's responsibility for interpretation and final decisions.
+
+## Clinical AI and evaluation focus
+
+- Structured intake and theme-based scoring support clinical review rather than automatic diagnosis.
+- Differential questions and clinical synthesis support exploration of evidence and uncertainty.
+- Optional server-side LLM report drafting has a deterministic template fallback. Drafts require clinician review and editing.
+- Clinician authentication, token-based intake, consent, audit events, and review workflows are part of the design.
+
+## Validation and quality assurance
+
+Representative tests in the repository include:
+
+| Area | Examples of test coverage |
+| --- | --- |
+| Scoring | Trigger thresholds and theme flags |
+| Differential reasoning | Executive-function context, masking, and suggested clinical questions |
+| Clinical synthesis | Avoiding unsupported diagnostic language |
+| Review UX | Findings review, question navigation, intake progress, and response handling |
+
+See [`src/features/assessments/lib/scoring.test.ts`](src/features/assessments/lib/scoring.test.ts), [`src/features/assessments/lib/q62-context.test.ts`](src/features/assessments/lib/q62-context.test.ts), [`src/lib/domains/suggest-questions.test.ts`](src/lib/domains/suggest-questions.test.ts), and [`src/lib/domains/synthesize-summary.test.ts`](src/lib/domains/synthesize-summary.test.ts). Run `npm test` locally to verify the current checkout. These tests are software regression coverage, not independent clinical validation.
+
+## Scope and safeguards
+
+This is a clinician-facing project, not a stand-alone diagnostic instrument or substitute for professional assessment. Use only fictional or explicitly authorized test data. Do not publish clinical records, identifying information, or assessment materials without the necessary rights. External LLM use requires a separate privacy and data-handling review; this repository makes no claim of HIPAA compliance or clinical efficacy.
+
+**Role:** clinician/product owner, requirements and clinical workflow design, AI-assisted development, iterative review and testing.
+
+---
+
+## Technical documentation
 ## Stack
 
 - **Next.js 15** + TypeScript
